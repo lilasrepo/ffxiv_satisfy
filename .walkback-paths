@@ -1,0 +1,6 @@
+# Satisfy (InternalName: vsatisfy), first port 2026-12-28.
+#
+# Upstream takes clib from NuGet (net10). TC vendors a copy of TC/ffxiv-bundleoftweaks/clib and needs
+# the SDK-10 compiler (C# 14 extension blocks), same as AutoHook and Automaton.
+clib/*
+global.json

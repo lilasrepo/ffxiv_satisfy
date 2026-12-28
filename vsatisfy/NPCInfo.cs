@@ -17,6 +17,9 @@ public unsafe record class NPCInfo
     public uint TerritoryId; // where turn-in npc is located (note: we assume crafting vendor is always is the same zone)
     public CraftTurnin? CraftData;
 
+    // From the commented-out list in MainWindow.cs, in sheet order.
+    private static readonly uint[] AchievementIds = [1784, 1979, 2077, 2193, 2435, 2633, 2845, 3069, 3173, 3361, 3602, 3996];
+
     public int Rank => SatisfactionSupplyManager.Instance()->SatisfactionRanks[Index];
     public int SatisfactionCur => SatisfactionSupplyManager.Instance()->Satisfaction[Index];
     public int SatisfactionMax => Service.LuminaRow<SatisfactionNpc>((uint)Index + 1)!.Value.SatisfactionNpcParams[Rank].SatisfactionRequired;
@@ -48,8 +51,8 @@ public unsafe record class NPCInfo
         Name = Row.Npc.Value.Singular.ToString();
         MaxDeliveries = Row.DeliveriesPerWeek;
         SupplyIndices = [.. Row.SatisfactionNpcParams.Select(p => p.SupplyIndex)];
-        TerritoryId = Row.Level.Value.Territory.RowId;
-        AchievementId = Row.Achievement.RowId;
+        TerritoryId = Service.LuminaRow<Level>(Row.Unknown0)!.Value.Territory.RowId; // porting-note(api13): the unnamed Level link
+        AchievementId = AchievementIds.ElementAtOrDefault(Index); // porting-note(api13): the sheet has no achievement column here
         CraftData = new((uint)SupplyIndices[1], TurninId, TerritoryId);
     }
 

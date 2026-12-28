@@ -2,21 +2,22 @@
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace Satisfy;
 
-public sealed class Plugin(IDalamudPluginInterface pluginInterface, ICommandManager cmd) : IAsyncDalamudPlugin
+// porting-note(api13): upstream is an IAsyncDalamudPlugin, which this Dalamud does not have.
+public sealed class Plugin : IDalamudPlugin
 {
     public static Config Config { get; private set; } = null!;
 
+    private readonly ICommandManager cmd;
     private readonly WindowSystem WindowSystem = new("vsatisfy");
     private MainWindow? _wndMain;
     private Ipc? _ipc;
 
-    public async Task LoadAsync(CancellationToken cancellationToken)
-    {
+    public Plugin(IDalamudPluginInterface pluginInterface, ICommandManager cmd)
+    { TcMenu.Init(pluginInterface);
+        this.cmd = cmd;
         if (!pluginInterface.ConfigDirectory.Exists)
             pluginInterface.ConfigDirectory.Create();
 
@@ -38,7 +39,7 @@ public sealed class Plugin(IDalamudPluginInterface pluginInterface, ICommandMana
         pluginInterface.UiBuilder.OpenConfigUi += () => _wndMain.IsOpen = true;
     }
 
-    public async ValueTask DisposeAsync()
+    public void Dispose()
     {
         _ipc?.Dispose();
         CLibMain.Dispose();

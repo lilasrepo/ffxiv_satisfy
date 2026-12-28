@@ -1,0 +1,16 @@
+{
+  "project": "vsatisfy",
+  "hook": {
+    "file": "vsatisfy/Plugin.cs",
+    "after": "public Plugin(IDalamudPluginInterface pluginInterface, ICommandManager cmd)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "Automatic satisfaction.",
+    "zh": "自動完成老主顧交易。"
+  },
+  "Description": {
+    "en": "Make custom deliveries less annoying by automating the process.",
+    "zh": "自動完成老主顧交易的製作、採集與交貨流程。"
+  }
+}

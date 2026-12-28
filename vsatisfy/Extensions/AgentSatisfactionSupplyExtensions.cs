@@ -1,3 +1,4 @@
+using clib.Extensions;
 using Dalamud.Game.ClientState.Conditions;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -21,7 +22,7 @@ public static unsafe class AgentSatisfactionSupplyExtensions
         }
 
         public static bool IsVisible => AgentSatisfactionSupply.Addon is var addon && addon != null && addon->IsVisible;
-        public static bool IsInteractable => AgentSatisfactionSupply.Addon is var addon && addon != null && addon->IsVisible && addon->IsReady && !IsBlocked();
+        public static bool IsInteractable => AgentSatisfactionSupply.Addon is var addon && AtkUnitBaseExtensions.IsReadyOnTC(addon) && !IsBlocked();
 
         public static bool IsOpenFor(NPCInfo npc)
         {
@@ -33,7 +34,7 @@ public static unsafe class AgentSatisfactionSupplyExtensions
             if (RaptureAtkUnitManager.GetFocusedAddonById(agent->AddonId) is var focused && focused != null && focused->IsVisible)
                 return true;
             var addon = AgentSatisfactionSupply.Addon;
-            return addon != null && addon->IsVisible && addon->IsReady && !IsBlocked();
+            return AtkUnitBaseExtensions.IsReadyOnTC(addon) && !IsBlocked();
         }
 
         public static void Deliver(int slot)

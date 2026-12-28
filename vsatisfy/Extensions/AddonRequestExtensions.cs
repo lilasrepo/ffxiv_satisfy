@@ -1,3 +1,4 @@
+using clib.Extensions;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -15,13 +16,13 @@ public static unsafe class AddonRequestExtensions
         public static bool IsReadyToHandOver(int index)
         {
             var addon = AddonRequest.Addon;
-            return addon != null && addon->AtkUnitBase.IsVisible && addon->AtkUnitBase.IsReady && addon->HandOverButton != null && addon->HandOverButton->IsEnabled && addon->IsSlotFilled(index);
+            return addon != null && AtkUnitBaseExtensions.IsReadyOnTC(&addon->AtkUnitBase) && addon->HandOverButton != null && addon->HandOverButton->IsEnabled && addon->IsSlotFilled(index);
         }
 
         public static string? HandOver()
         {
             var addon = AddonRequest.Addon;
-            if (addon == null || !addon->AtkUnitBase.IsVisible || !addon->AtkUnitBase.IsReady)
+            if (!AtkUnitBaseExtensions.IsReadyOnTC((AtkUnitBase*)addon))
                 return "addon not ready";
             var button = addon->HandOverButton;
             if (button == null || button->OwnerNode == null)
@@ -46,7 +47,7 @@ public static unsafe class AddonRequestExtensions
             for (var i = 0; i < SlotCount; ++i)
                 icons[i] = addon->SlotIcon(i);
             var button = addon->HandOverButton;
-            return $"agent={agent->IsAgentActive()}, sel={agent->SelectedTurnInSlot}, visible={addon->AtkUnitBase.IsVisible}, ready={addon->AtkUnitBase.IsReady}, entries={addon->EntryCount}, handover={(button != null ? button->IsEnabled : null)}, slots=[{string.Join(",", icons)}]";
+            return $"agent={agent->IsAgentActive()}, sel={agent->SelectedTurnInSlot}, visible={addon->AtkUnitBase.IsVisible}, ready={AtkUnitBaseExtensions.IsReadyOnTC(&addon->AtkUnitBase)}, entries={addon->EntryCount}, handover={(button != null ? button->IsEnabled : null)}, slots=[{string.Join(",", icons)}]";
         }
     }
 

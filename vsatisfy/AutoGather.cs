@@ -31,10 +31,10 @@ public sealed class AutoGather(NPCInfo npc) : AutoCommon
         if (npc.GatherData == null || npc.CraftData == null)
             throw new Exception("Gather or turn-in data is not initialized");
 
-        ErrorIf(!_gatherChillApiVersion.HasFunction || _gatherChillApiVersion.InvokeFunc() < 1, "Gather n Chill is not installed or is out of date");
-
         var itemId = npc.GatherData.GatherItemId;
         var remainingGathers = remainingTurnins - InventoryManager.GetItemCount(itemId, (short)npc.GatherData.CollectabilityLow);
+        // porting-note: TC-only. Upstream checks this first; items that are already gathered can be handed in without Gather n Chill.
+        ErrorIf(remainingGathers > 0 && (!_gatherChillApiVersion.HasFunction || _gatherChillApiVersion.InvokeFunc() < 1), "Gather n Chill is not installed or is out of date");
         for (var attempt = 1; remainingGathers > 0; ++attempt)
         {
             ErrorIf(attempt > MaxGatherAttempts, $"Still missing {remainingGathers}x {ItemName(itemId)} after {MaxGatherAttempts} gathering attempts");
