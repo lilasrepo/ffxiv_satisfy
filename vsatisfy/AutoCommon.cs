@@ -86,7 +86,7 @@ public abstract class AutoCommon : TaskBase
                 break;
 
             var canAct = !acted && !EventFramework.HasPendingSceneTasks;
-            Status = $"Turning in {ItemName(itemId)} ({remaining} left): {next}";
+            Status = TcLoc.T($"Turning in {ItemName(itemId)} ({remaining} left): {next}");
             switch (next)
             {
                 case TurnInState.Talk:

@@ -32,7 +32,7 @@ public sealed class AutoCraft(NPCInfo npc) : AutoCommon
             var missingIngredients = requiredIngredients - InventoryManager.GetItemCount(ingredient.id, 0);
             if (missingIngredients > 0)
             {
-                Status = $"Buying {missingIngredients}x {ItemName(ingredient.id)}";
+                Status = TcLoc.T($"Buying {missingIngredients}x {ItemName(ingredient.id)}");
                 if (Service.ClientState.TerritoryType == npc.TerritoryId)
                     await MoveTo(npc.CraftData.VendorLocation, MovementConfig.InteractRange, allowTeleportIfFaster: false, allowAethernet: false);
                 else
@@ -40,11 +40,11 @@ public sealed class AutoCraft(NPCInfo npc) : AutoCommon
                 await Dismount();
                 await BuyFromShop(npc.CraftData.VendorInstanceId, npc.CraftData.VendorShopId, ingredient.id, missingIngredients);
             }
-            Status = $"Crafting {remainingCrafts}x {ItemName(turnInItemId)}";
+            Status = TcLoc.T($"Crafting {remainingCrafts}x {ItemName(turnInItemId)}");
             await CraftItem(turnInItemId, remainingCrafts, remainingTurnins);
         }
 
-        Status = $"Turning in {remainingTurnins}x {ItemName(turnInItemId)}";
+        Status = TcLoc.T($"Turning in {remainingTurnins}x {ItemName(turnInItemId)}");
         if (Service.ClientState.TerritoryType == npc.TerritoryId)
             await MoveTo(npc.CraftData.TurnInLocation, MovementConfig.InteractRange, allowTeleportIfFaster: false, allowAethernet: false);
         else

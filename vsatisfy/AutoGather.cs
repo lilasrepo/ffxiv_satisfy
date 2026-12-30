@@ -42,18 +42,18 @@ public sealed class AutoGather(NPCInfo npc) : AutoCommon
             remainingGathers = remainingTurnins - InventoryManager.GetItemCount(itemId, (short)npc.GatherData.CollectabilityLow);
         }
 
-        Status = "Teleporting back to Npc";
+        Status = TcLoc.T("Teleporting back to Npc");
         await TeleportTo(npc.TerritoryId, npc.CraftData.TurnInLocation);
 
-        Status = "Moving to Npc";
+        Status = TcLoc.T("Moving to Npc");
         await MoveTo(npc.CraftData.TurnInLocation, MovementConfig.InteractRange);
-        Status = $"Turning in {remainingTurnins}x {ItemName(npc.TurnInItems[1])}";
+        Status = TcLoc.T($"Turning in {remainingTurnins}x {ItemName(npc.TurnInItems[1])}");
         await TurnIn(npc, 1);
     }
 
     private async Task Gather(uint itemId, int amount)
     {
-        Status = "Gathering with Gather n Chill";
+        Status = TcLoc.T("Gathering with Gather n Chill");
         using var scope = BeginScope("Gathering");
         await WaitWhile(_gatherChillIsBusy.InvokeFunc, "Waiting for Gather n Chill to be free");
 

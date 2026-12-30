@@ -1,0 +1,193 @@
+{
+  "_config": {
+    "project": "vsatisfy",
+    "pi_expr": "global::Satisfy.Service.PluginInterface",
+    "include": [
+      "MainWindow.cs",
+      "Config.cs",
+      "ImGuiUtils.cs"
+    ],
+    "extra_calls": {
+      "ImGui.TableSetupColumn": {
+        "args": [
+          0
+        ],
+        "kind": "L"
+      },
+      "ImGui.CalcTextSize": {
+        "args": [
+          0
+        ],
+        "kind": "T"
+      },
+      "ImRaii.Combo": {
+        "args": [
+          0
+        ],
+        "kind": "L"
+      }
+    },
+    "hooks": [
+      {
+        "file": "MainWindow.cs",
+        "find": "CurrentTask?.Status ?? \"idle\"",
+        "replace": "CurrentTask?.Status ?? TcLoc.T(\"idle\")"
+      },
+      {
+        "file": "ImGuiUtils.cs",
+        "find": "ImRaii.Combo(label, EnumString(v))",
+        "replace": "ImRaii.Combo(TcLoc.L(label), TcLoc.T(EnumString(v)))"
+      },
+      {
+        "file": "ImGuiUtils.cs",
+        "find": "ImGui.Selectable(EnumString((Enum)opt), opt.Equals(v))",
+        "replace": "ImGui.Selectable(TcLoc.T(EnumString((Enum)opt)), opt.Equals(v))"
+      },
+      {
+        "file": "MainWindow.cs",
+        "find": "(addonSat != null ? addonSat->IsVisible : null)",
+        "replace": "(addonSat != null ? addonSat->IsVisible : (bool?)null)"
+      },
+      {
+        "file": "AutoCommon.cs",
+        "find": "Status = $\"Turning in {ItemName(itemId)} ({remaining} left): {next}\";",
+        "replace": "Status = TcLoc.T($\"Turning in {ItemName(itemId)} ({remaining} left): {next}\");"
+      },
+      {
+        "file": "AutoCraft.cs",
+        "find": "Status = $\"Buying {missingIngredients}x {ItemName(ingredient.id)}\";",
+        "replace": "Status = TcLoc.T($\"Buying {missingIngredients}x {ItemName(ingredient.id)}\");"
+      },
+      {
+        "file": "AutoCraft.cs",
+        "find": "Status = $\"Crafting {remainingCrafts}x {ItemName(turnInItemId)}\";",
+        "replace": "Status = TcLoc.T($\"Crafting {remainingCrafts}x {ItemName(turnInItemId)}\");"
+      },
+      {
+        "file": "AutoCraft.cs",
+        "find": "Status = $\"Turning in {remainingTurnins}x {ItemName(turnInItemId)}\";",
+        "replace": "Status = TcLoc.T($\"Turning in {remainingTurnins}x {ItemName(turnInItemId)}\");"
+      },
+      {
+        "file": "AutoFish.cs",
+        "find": "Status = \"Teleporting to fish zone\";",
+        "replace": "Status = TcLoc.T(\"Teleporting to fish zone\");"
+      },
+      {
+        "file": "AutoFish.cs",
+        "find": "Status = $\"Spearfishing at {Service.LuminaRow<SpearfishingNotebook>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}\";",
+        "replace": "Status = TcLoc.T($\"Spearfishing at {Service.LuminaRow<SpearfishingNotebook>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}\");"
+      },
+      {
+        "file": "AutoFish.cs",
+        "find": "Status = $\"Fishing at {Service.LuminaRow<FishingSpot>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}\";",
+        "replace": "Status = TcLoc.T($\"Fishing at {Service.LuminaRow<FishingSpot>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}\");"
+      },
+      {
+        "file": "AutoFish.cs",
+        "find": "Status = \"Teleporting to turn-in zone\";",
+        "replace": "Status = TcLoc.T(\"Teleporting to turn-in zone\");"
+      },
+      {
+        "file": "AutoFish.cs",
+        "find": "Status = $\"Turning in {remainingTurnins}x {ItemName(turnInItemId)}\";",
+        "replace": "Status = TcLoc.T($\"Turning in {remainingTurnins}x {ItemName(turnInItemId)}\");"
+      },
+      {
+        "file": "AutoGather.cs",
+        "find": "Status = \"Teleporting back to Npc\";",
+        "replace": "Status = TcLoc.T(\"Teleporting back to Npc\");"
+      },
+      {
+        "file": "AutoGather.cs",
+        "find": "Status = \"Moving to Npc\";",
+        "replace": "Status = TcLoc.T(\"Moving to Npc\");"
+      },
+      {
+        "file": "AutoGather.cs",
+        "find": "Status = $\"Turning in {remainingTurnins}x {ItemName(npc.TurnInItems[1])}\";",
+        "replace": "Status = TcLoc.T($\"Turning in {remainingTurnins}x {ItemName(npc.TurnInItems[1])}\");"
+      },
+      {
+        "file": "AutoGather.cs",
+        "find": "Status = \"Gathering with Gather n Chill\";",
+        "replace": "Status = TcLoc.T(\"Gathering with Gather n Chill\");"
+      }
+    ],
+    "keys": [
+      "Buying {0}x {1}",
+      "Crafting {0}x {1}",
+      "Fishing at {0}",
+      "Gathering with Gather n Chill",
+      "HighestXP",
+      "Job choice",
+      "LowestXP",
+      "Moving to Npc",
+      "Spearfishing at {0}",
+      "Specific",
+      "Teleporting back to Npc",
+      "Teleporting to fish zone",
+      "Teleporting to turn-in zone",
+      "Turning in {0} ({1} left): {2}",
+      "Turning in {0}x {1}",
+      "idle"
+    ]
+  },
+  "strings": {
+    "Automatically fetch achievements state when showing the window": "顯示視窗時自動取得成就進度",
+    "Automatically open window on login if deliveries aren't complete": "登入時若尚有老主顧交易未完成，自動開啟視窗",
+    "Show debug UI": "顯示除錯介面",
+    "Hide unavailable/locked delivery NPCs": "隱藏尚未開放的老主顧",
+    "Specific crafter": "指定製作職業",
+    "Specific gatherer": "指定採集職業",
+    "Debug data": "除錯資料",
+    "Stop current task": "停止目前工作",
+    "Status: {0}": "狀態：{0}",
+    "NPC": "NPC",
+    "Bonuses": "加成",
+    "Deliveries": "交易次數",
+    "Achievement (weeks)": "成就（週數）",
+    "Actions": "操作",
+    "Fetch...": "取得...",
+    "Currency": "貨幣",
+    "Current": "目前",
+    "Max gain": "最多獲得",
+    "Overcap": "溢出",
+    "Reset achievement data": "",
+    "Seed: {0}, fixed-rng={1}": "",
+    "Guarantee row: {0}, adj={1}, calculated={2}": "",
+    "#{0}: rank={1}, supply={2} ({3} subrows), satisfaction={4}/{5}, usedAllowances={6}": "",
+    "InProgress: {0}, Unlocked: {1}": "",
+    "> buy from {0:X}/{1} @ {2}": "",
+    "> turnin to {0:X} @ {1}": "",
+    "> spearfish from {0} '{1}' @ {2}": "",
+    "> fish from {0} '{1}' @ {2}": "",
+    "Achievement #{0}: {1}/{2} -- {3}": "",
+    "Current NPC: {0}, supply={1}": "",
+    "Player loaded: {0}": "",
+    "Achievement state: complete={0}, progress={1}": "",
+    "AgentSat: {0}/{1}, id={2}": "",
+    "NPCTrade: {0}": "",
+    "AgentReq: {0}, slot={1}, opt={2}": "",
+    "eh{0}: {1:X}": "",
+    "Auto craft turnin": "自動製作並交貨",
+    "Auto gather turnin": "自動採集並交貨",
+    "Auto fish turnin": "自動釣魚並交貨",
+    "Buying {0}x {1}": "正在購買 {0} 個{1}",
+    "Crafting {0}x {1}": "正在製作 {0} 個{1}",
+    "Fishing at {0}": "正在{0}釣魚",
+    "Gathering with Gather n Chill": "正在用 Gather & Chill 採集",
+    "HighestXP": "經驗值最高",
+    "Job choice": "職業選擇",
+    "LowestXP": "經驗值最低",
+    "Moving to Npc": "正在移動到 NPC",
+    "Spearfishing at {0}": "正在{0}刺魚",
+    "Specific": "指定職業",
+    "Teleporting back to Npc": "正在傳送回 NPC 所在地",
+    "Teleporting to fish zone": "正在傳送到釣魚區域",
+    "Teleporting to turn-in zone": "正在傳送到交貨區域",
+    "Turning in {0} ({1} left): {2}": "正在交付{0}（剩餘 {1} 個）：{2}",
+    "Turning in {0}x {1}": "正在交付 {0} 個{1}",
+    "idle": "閒置"
+  }
+}

@@ -41,10 +41,6 @@
 
 **注意**：釣魚要自己來，可以搭配 AutoHook。
 
-## 繁中版差異
-
-- 介面目前是英文。
-
 ## 問題回報
 
 請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。

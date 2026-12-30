@@ -89,7 +89,7 @@ public unsafe class MainWindow : Window, IDisposable
             DrawCurrenciesTable();
         }
 
-        if (Plugin.Config.ShowDebugUI && ImGui.CollapsingHeader("Debug data"))
+        if (Plugin.Config.ShowDebugUI && ImGui.CollapsingHeader(TcLoc.L("Debug data")))
             DrawDebug();
     }
 
@@ -178,21 +178,21 @@ public unsafe class MainWindow : Window, IDisposable
     private void DrawMainTable()
     {
         using (ImRaii.Disabled(!Svc.Automation.Running))
-            if (ImGui.Button("Stop current task"))
+            if (ImGui.Button(TcLoc.L("Stop current task")))
                 Svc.Automation.Stop();
         ImGui.SameLine();
-        ImGui.Text($"Status: {Svc.Automation.CurrentTask?.Status ?? "idle"}");
+        ImGui.Text(TcLoc.T($"Status: {Svc.Automation.CurrentTask?.Status ?? TcLoc.T("idle")}"));
 
         var barWidth = ImGui.CalcTextSize("999 / 999 (99.9)").X + ImGui.GetStyle().FramePadding.X * 2;
 
         using var table = ImRaii.Table($"main_table_{(int)ImGui.GetFontSize()}", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Resizable);
         if (!table)
             return;
-        ImGui.TableSetupColumn("NPC");
-        ImGui.TableSetupColumn("Bonuses");
-        ImGui.TableSetupColumn("Deliveries", ImGuiTableColumnFlags.WidthFixed, Math.Max(barWidth, ImGui.CalcTextSize("Deliveries").X));
-        ImGui.TableSetupColumn("Achievement (weeks)", ImGuiTableColumnFlags.WidthFixed, Math.Max(barWidth, ImGui.CalcTextSize("Achievement (weeks)").X));
-        ImGui.TableSetupColumn("Actions", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(TcLoc.L("NPC"));
+        ImGui.TableSetupColumn(TcLoc.L("Bonuses"));
+        ImGui.TableSetupColumn(TcLoc.L("Deliveries"), ImGuiTableColumnFlags.WidthFixed, Math.Max(barWidth, ImGui.CalcTextSize(TcLoc.T("Deliveries")).X));
+        ImGui.TableSetupColumn(TcLoc.L("Achievement (weeks)"), ImGuiTableColumnFlags.WidthFixed, Math.Max(barWidth, ImGui.CalcTextSize(TcLoc.T("Achievement (weeks)")).X));
+        ImGui.TableSetupColumn(TcLoc.L("Actions"), ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
         foreach (var npc in _npcs)
         {
@@ -219,7 +219,7 @@ public unsafe class MainWindow : Window, IDisposable
             ImGui.TableNextColumn();
             if (npc.AchievementMax > 0)
                 ImGui.ProgressBar((float)npc.AchievementCur / npc.AchievementMax, new(ImGui.GetContentRegionAvail().X, 0), $"{npc.AchievementCur} / {npc.AchievementMax} ({(npc.AchievementMax - npc.AchievementCur) / 6.0:0.0})");
-            else if (npc.AchievementId != 0 && !Plugin.Config.AutoFetchAchievements && ImGui.Button("Fetch...", new(ImGui.GetContentRegionAvail().X, 0)))
+            else if (npc.AchievementId != 0 && !Plugin.Config.AutoFetchAchievements && ImGui.Button(TcLoc.L("Fetch..."), new(ImGui.GetContentRegionAvail().X, 0)))
                 _achi.Request(npc.AchievementId);
 
             ImGui.TableNextColumn();
@@ -232,10 +232,10 @@ public unsafe class MainWindow : Window, IDisposable
         using var table = ImRaii.Table("currencies_table", 4, ImGuiTableFlags.SizingFixedFit);
         if (!table)
             return;
-        ImGui.TableSetupColumn("Currency");
-        ImGui.TableSetupColumn("Current");
-        ImGui.TableSetupColumn("Max gain");
-        ImGui.TableSetupColumn("Overcap");
+        ImGui.TableSetupColumn(TcLoc.L("Currency"));
+        ImGui.TableSetupColumn(TcLoc.L("Current"));
+        ImGui.TableSetupColumn(TcLoc.L("Max gain"));
+        ImGui.TableSetupColumn(TcLoc.L("Overcap"));
         ImGui.TableHeadersRow();
         var cm = CurrencyManager.Instance();
         foreach (var reward in _rewards)
@@ -262,7 +262,7 @@ public unsafe class MainWindow : Window, IDisposable
 
     private void DrawDebug()
     {
-        if (ImGui.Button("Reset achievement data"))
+        if (ImGui.Button(TcLoc.L("Reset achievement data")))
             foreach (var npc in _npcs)
                 npc.AchievementStart = npc.AchievementMax = 0;
 
@@ -272,15 +272,15 @@ public unsafe class MainWindow : Window, IDisposable
         var bonusOverrideRow = inst->BonusGuaranteeRowId != 0xFF ? inst->BonusGuaranteeRowId : calcBonus;
         var bonusOverride = bonusOverrideRow >= 0 ? Service.LuminaRow<SatisfactionBonusGuarantee>((uint)bonusOverrideRow) : null;
 
-        ImGui.Text($"Seed: {inst->SupplySeed}, fixed-rng={inst->FixedRandom}");
-        ImGui.Text($"Guarantee row: {inst->BonusGuaranteeRowId}, adj={inst->TimeAdjustmentForBonusGuarantee}, calculated={calcBonus}");
+        ImGui.Text(TcLoc.T($"Seed: {inst->SupplySeed}, fixed-rng={inst->FixedRandom}"));
+        ImGui.Text(TcLoc.T($"Guarantee row: {inst->BonusGuaranteeRowId}, adj={inst->TimeAdjustmentForBonusGuarantee}, calculated={calcBonus}"));
         ImGui.Separator();
         foreach (var npc in _npcs)
         {
             ImGui.Text($"{npc.Name}");
             var supplyRows = supplySheet.GetRow(npc.SupplyIndex);
-            ImGui.Text($"#{npc.Index}: rank={npc.Rank}, supply={npc.SupplyIndex} ({supplyRows.Count} subrows), satisfaction={npc.SatisfactionCur}/{npc.SatisfactionMax}, usedAllowances={npc.UsedDeliveries}");
-            ImGui.Text($"InProgress: {AgentSatisfactionSupply.IsOpenFor(npc)}, Unlocked: {npc.IsUnlocked}");
+            ImGui.Text(TcLoc.T($"#{npc.Index}: rank={npc.Rank}, supply={npc.SupplyIndex} ({supplyRows.Count} subrows), satisfaction={npc.SatisfactionCur}/{npc.SatisfactionMax}, usedAllowances={npc.UsedDeliveries}"));
+            ImGui.Text(TcLoc.T($"InProgress: {AgentSatisfactionSupply.IsOpenFor(npc)}, Unlocked: {npc.IsUnlocked}"));
             for (var i = 0; i < npc.Requests.Length; ++i)
             {
                 var item = supplyRows[(int)npc.Requests[i]].Item;
@@ -295,34 +295,34 @@ public unsafe class MainWindow : Window, IDisposable
             }
             if (npc.CraftData != null)
             {
-                ImGui.Text($"> buy from {npc.CraftData.VendorInstanceId:X}/{npc.CraftData.VendorShopId} @ {locationString(npc.TerritoryId, npc.CraftData.VendorLocation)}");
-                ImGui.Text($"> turnin to {npc.CraftData.TurnInInstanceId:X} @ {locationString(npc.TerritoryId, npc.CraftData.VendorLocation)}");
+                ImGui.Text(TcLoc.T($"> buy from {npc.CraftData.VendorInstanceId:X}/{npc.CraftData.VendorShopId} @ {locationString(npc.TerritoryId, npc.CraftData.VendorLocation)}"));
+                ImGui.Text(TcLoc.T($"> turnin to {npc.CraftData.TurnInInstanceId:X} @ {locationString(npc.TerritoryId, npc.CraftData.VendorLocation)}"));
             }
             if (npc.FishData != null)
             {
                 if (npc.FishData.IsSpearFish)
-                    ImGui.Text($"> spearfish from {npc.FishData.FishSpotId} '{Service.LuminaRow<SpearfishingNotebook>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}' @ {locationString(npc.FishData.TerritoryTypeId, npc.FishData.Center)}");
+                    ImGui.Text(TcLoc.T($"> spearfish from {npc.FishData.FishSpotId} '{Service.LuminaRow<SpearfishingNotebook>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}' @ {locationString(npc.FishData.TerritoryTypeId, npc.FishData.Center)}"));
                 else
-                    ImGui.Text($"> fish from {npc.FishData.FishSpotId} '{Service.LuminaRow<FishingSpot>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}' @ {locationString(npc.FishData.TerritoryTypeId, npc.FishData.Center)}");
+                    ImGui.Text(TcLoc.T($"> fish from {npc.FishData.FishSpotId} '{Service.LuminaRow<FishingSpot>(npc.FishData.FishSpotId)?.PlaceName.ValueNullable?.Name}' @ {locationString(npc.FishData.TerritoryTypeId, npc.FishData.Center)}"));
             }
-            ImGui.Text($"Achievement #{npc.AchievementId}: {npc.AchievementCur}/{npc.AchievementMax} -- {npc.AchievementStart}");
+            ImGui.Text(TcLoc.T($"Achievement #{npc.AchievementId}: {npc.AchievementCur}/{npc.AchievementMax} -- {npc.AchievementStart}"));
             ImGui.Separator();
         }
-        ImGui.Text($"Current NPC: {inst->CurrentNpc}, supply={inst->CurrentSupplyRowId}");
+        ImGui.Text(TcLoc.T($"Current NPC: {inst->CurrentNpc}, supply={inst->CurrentSupplyRowId}"));
 
         var ui = UIState.Instance();
-        ImGui.Text($"Player loaded: {ui->PlayerState.IsLoaded}");
-        ImGui.Text($"Achievement state: complete={ui->Achievement.State}, progress={ui->Achievement.ProgressRequestState}");
+        ImGui.Text(TcLoc.T($"Player loaded: {ui->PlayerState.IsLoaded}"));
+        ImGui.Text(TcLoc.T($"Achievement state: complete={ui->Achievement.State}, progress={ui->Achievement.ProgressRequestState}"));
 
         var agentSat = AgentSatisfactionSupply.Instance();
         var addonSat = RaptureAtkUnitManager.GetFocusedAddonById(agentSat->AddonId);
-        ImGui.Text($"AgentSat: {agentSat->IsAgentActive()}/{(addonSat != null ? addonSat->IsVisible : null)}, id={agentSat->NpcInfo.Id}");
+        ImGui.Text(TcLoc.T($"AgentSat: {agentSat->IsAgentActive()}/{(addonSat != null ? addonSat->IsVisible : (bool?)null)}, id={agentSat->NpcInfo.Id}"));
 
         var agentReq = AgentNpcTrade.Instance();
-        ImGui.Text($"NPCTrade: {ui->NpcTrade.Requests.Count}");
+        ImGui.Text(TcLoc.T($"NPCTrade: {ui->NpcTrade.Requests.Count}"));
         for (var i = 0; i < ui->NpcTrade.Requests.Count; ++i)
             ImGui.Text($"[{i}] = {ui->NpcTrade.Requests.Items[i].ItemId} '{ui->NpcTrade.Requests.Items[i].ItemName}'");
-        ImGui.Text($"AgentReq: {agentReq->IsAgentActive()}, slot={agentReq->SelectedTurnInSlot}, opt={agentReq->SelectedTurnInSlotItemOptions}");
+        ImGui.Text(TcLoc.T($"AgentReq: {agentReq->IsAgentActive()}, slot={agentReq->SelectedTurnInSlot}, opt={agentReq->SelectedTurnInSlotItemOptions}"));
 
         var target = TargetSystem.Instance()->Target;
         if (target != null)
@@ -332,7 +332,7 @@ public unsafe class MainWindow : Window, IDisposable
             var numHandlers = target->GetEventHandlersImpl(handlers);
             for (var i = 0; i < numHandlers; ++i)
             {
-                ImGui.Text($"eh{i}: {handlers[i]->Info.EventId.Id:X}");
+                ImGui.Text(TcLoc.T($"eh{i}: {handlers[i]->Info.EventId.Id:X}"));
             }
         }
     }
@@ -343,13 +343,13 @@ public unsafe class MainWindow : Window, IDisposable
         if (remainingTurnins <= 0)
             return;
 
-        if (ImGui.Button("Auto craft turnin"))
+        if (ImGui.Button(TcLoc.L("Auto craft turnin")))
             Svc.Automation.Start(new AutoCraft(npc));
         ImGui.SameLine();
-        if (ImGui.Button("Auto gather turnin"))
+        if (ImGui.Button(TcLoc.L("Auto gather turnin")))
             Svc.Automation.Start(new AutoGather(npc));
         ImGui.SameLine();
-        if (ImGui.Button("Auto fish turnin"))
+        if (ImGui.Button(TcLoc.L("Auto fish turnin")))
             Svc.Automation.Start(new AutoFish(npc));
     }
 

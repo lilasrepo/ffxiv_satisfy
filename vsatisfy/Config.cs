@@ -36,19 +36,19 @@ public sealed class Config
 
     public void Draw()
     {
-        if (ImGui.Checkbox("Automatically fetch achievements state when showing the window", ref AutoFetchAchievements))
+        if (ImGui.Checkbox(TcLoc.L("Automatically fetch achievements state when showing the window"), ref AutoFetchAchievements))
             NotifyModified();
-        if (ImGui.Checkbox("Automatically open window on login if deliveries aren't complete", ref AutoShowIfIncomplete))
+        if (ImGui.Checkbox(TcLoc.L("Automatically open window on login if deliveries aren't complete"), ref AutoShowIfIncomplete))
             NotifyModified();
-        if (ImGui.Checkbox("Show debug UI", ref ShowDebugUI))
+        if (ImGui.Checkbox(TcLoc.L("Show debug UI"), ref ShowDebugUI))
             NotifyModified();
-        if (ImGui.Checkbox("Hide unavailable/locked delivery NPCs", ref HideLocked))
+        if (ImGui.Checkbox(TcLoc.L("Hide unavailable/locked delivery NPCs"), ref HideLocked))
             NotifyModified();
         if (ImGuiUtils.Enum("Job choice", ref CraftJobType))
             NotifyModified();
         if (CraftJobType == JobChoice.Specific)
         {
-            using (var craftCombo = ImRaii.Combo("Specific crafter", _craftJobs.Single(c => c.rowId == SelectedCraftJob).name))
+            using (var craftCombo = ImRaii.Combo(TcLoc.L("Specific crafter"), _craftJobs.Single(c => c.rowId == SelectedCraftJob).name))
             {
                 if (craftCombo)
                 {
@@ -63,7 +63,7 @@ public sealed class Config
                 }
             }
 
-            using var gatherCombo = ImRaii.Combo("Specific gatherer", _gatherJobs.Single(c => c.rowId == SelectedGatherJob).name);
+            using var gatherCombo = ImRaii.Combo(TcLoc.L("Specific gatherer"), _gatherJobs.Single(c => c.rowId == SelectedGatherJob).name);
             if (gatherCombo)
             {
                 for (var i = 0; i < _gatherJobs.Length; ++i)

@@ -17,11 +17,11 @@ public static class ImGuiUtils
     {
         var res = false;
         ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-        using var combo = ImRaii.Combo(label, EnumString(v));
+        using var combo = ImRaii.Combo(TcLoc.L(label), TcLoc.T(EnumString(v)));
         if (!combo) return false;
         foreach (var opt in System.Enum.GetValues(v.GetType()))
         {
-            if (ImGui.Selectable(EnumString((Enum)opt), opt.Equals(v)))
+            if (ImGui.Selectable(TcLoc.T(EnumString((Enum)opt)), opt.Equals(v)))
             {
                 v = (T)opt;
                 res = true;
