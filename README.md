@@ -1,4 +1,4 @@
-# vsatisfy（繁中服移植版）
+# Satisfier（繁中服移植版）
 
 自動完成老主顧交易（Satisfy）：購買素材、製作或採集，再帶你去交貨。
 
@@ -29,7 +29,7 @@
    https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
    ```
 
-3. 輸入 `/xlplugins`，搜尋 **vsatisfy** 並安裝。
+3. 輸入 `/xlplugins`，搜尋 **Satisfier** 並安裝。
 
 ## 使用方式
 
@@ -39,7 +39,7 @@
 |---|---|
 | `/vsatisfy` | 開關主視窗 |
 
-**注意**：釣魚要自己來，可以搭配 AutoHook。
+**注意**：釣魚要自己來，可以搭配 AutoHook。這個插件在安裝器中原本顯示為 vsatisfy，指令沒有改變。
 
 ## 問題回報
 
